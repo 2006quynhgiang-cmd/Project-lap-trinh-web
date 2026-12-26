@@ -1,0 +1,701 @@
+/* Thanh công cụ CRM */
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 15px;
+    padding: 10px 20px;
+    flex-wrap: wrap;
+    background-color: white;
+}
+.toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.btn-new {
+    background-color: #ff92d9;
+    color: black;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.btn-new:hover {
+    background-color: #f75aa3;  
+}
+.btn-generate {
+    background-color: #f0fa85;
+    color: black;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-generate:hover {
+    background-color: #f1ff51;
+    font-weight: bold;
+}
+.btn-generate[aria-expanded="true"] {
+    background-color: #f1ff51;
+    font-weight: bold;
+}
+.team-filter,
+.team-filter::picker(select) {
+    appearance: base-select;
+}
+.team-filter {
+    background-color: #ff92d9;
+    color: #19ace1;
+    border: none;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 14px;
+    cursor: pointer;
+}
+.team-filter::picker(select) {
+    background-color: #ff92d9;
+    border: none;
+    border-radius: 12px;
+    margin-top: 5px;
+    padding: 5px;
+}
+.team-filter option {
+    background-color: #ff92d9;
+    color: #19ace1;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.team-filter option:hover {
+    background-color: #f54798;
+    font-weight: bold;
+}
+.toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    height: 36px;
+    box-sizing: border-box;
+
+    background-color: white;
+    border: 1px solid #7ed7f8;
+    border-radius: 25px;
+
+    padding: 0px 15px;
+}
+.search-input::placeholder {
+    color: #f75aa3;
+}
+.search-box:focus-within {
+    border-color: #7ed7f8;
+    border-width: 2px;
+    box-shadow: 0 0 8px rgba(249, 38, 136, 0.2);
+}
+.search-input {
+    flex: 1;
+    min-width: 0;
+    background-color: transparent;
+    border: none;
+    outline: none;
+    color: black;
+    font-size: 15px;
+}
+.search-icon {
+    color: #F92688;
+    font-size: 15px;
+}
+.toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px;
+    width: fit-content;
+    flex-wrap: wrap;
+
+    background-color: #FFE1EF;
+    border: none;
+    border-radius: 10px;
+}
+.view-btn {
+    width: auto;
+    height: 35px;
+    padding: 8px 12px;
+
+    background-color: transparent;
+    color: #19ace1;
+
+    border: none;
+    border-radius: 6px;
+    font-weight: normal;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s;
+}
+.view-btn:hover {
+    background-color: #f75aa3;
+    color: #19ace1;
+    font-weight: bold;
+}
+.active-view {
+    color: #19ace1;
+}
+@media (max-width: 950px) {
+
+    .toolbar {
+        flex-wrap: wrap;
+    }
+
+    .toolbar-center {
+    flex: 1;
+    max-width: 600px;
+    min-width: 0;
+}
+
+    .toolbar-left,
+    .navbar,
+    .navbar-left,
+    .menu {
+        flex-wrap: wrap;
+    }
+
+}
+.dropdown {
+    position: relative;
+}
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    margin-top: 6px;
+    padding: 6px;
+    min-width: 180px;
+
+    background-color: #f0fa85;
+    border-radius: 12px;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+    z-index: 100;
+}
+.dropdown-item {
+    display: block;
+    width: 100%;
+    padding: 10px 15px;
+
+    background-color: transparent;
+    color: black;
+    border: none;
+    border-radius: 8px;
+
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.dropdown-item:hover {
+    background-color: #f1ff51;
+    color: black;
+    font-weight: bold;
+}
+.dropdown-menu.show {
+    display: block;
+}
+/* ===== THANH MENU CHÍNH CRM ===== */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background-color: #FFF0F6;
+
+    min-height: 60px;
+    padding: 0 20px;
+
+    border-bottom: 1px solid #FFD1E8;
+}
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    grid-column:3;
+    grid-row:1;
+    justify-self: end;
+}
+
+.main-menu {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    grid-column:2;
+    grid-row:1;
+    justify-content: center;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo-icon {
+    color: #39CBBB;
+    font-size: 28px;
+}
+
+.logo-text {
+    color: black;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+.nav-item {
+    background-color: transparent;
+    color: black;
+
+    border: none;
+    border-radius: 8px;
+
+    padding: 10px 15px;
+    font-size: 16px;
+
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.notification {
+    background-color: transparent;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+
+.notification:hover {
+    background-color: #FFD1E8;
+}
+.company-name {
+    font-size: 15px;
+    color: black;
+    font-weight: 500;
+}
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-name {
+    font-size: 15px;
+    color: black;
+    font-weight: 600;
+}
+.avatar {
+    width: 36px;
+    height: 36px;
+
+    background-color: #FF89EF;
+    color: black;
+
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 14px;
+    font-weight: bold;
+}
+@media (max-width: 900px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 10px 15px;
+    }
+
+    .navbar-left,
+    .navbar-right,
+    .main-menu {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .nav-item {
+        font-size: 14px;
+        padding: 8px 10px;
+    }
+
+}
+@media (min-width: 1100px) {
+
+    .toolbar {
+        display: grid;
+        grid-template-columns: 1fr minmax(200px, 400px) 1fr;
+        align-items: center;
+        gap:15px;
+        width: 100%;
+        padding: 12px 20px;
+        box-sizing: border-box;
+    }
+    .toolbar-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        justify-self: start;
+    }
+
+    .toolbar-center {
+        transform: none;
+        width: 100%;
+        max-width: 400px;
+        margin: 0;
+        min-width: none;
+        justify-self: center;
+        position: static;
+    }
+    .toolbar-right {
+        display: flex;
+        align-items: center;
+        justify-self: end;
+
+        width: fit-content;
+        margin: 0;
+        padding: 5px;
+        gap: 5px;
+        flex-wrap: nowrap;
+    }
+    .navbar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-sizing: border-box;
+        width: 100%;
+        padding: 12px 20px;
+    }
+    .navbar-left {
+        display: flex;
+        position: static;
+    }
+    .navbar-right {
+        margin-left: auto;
+    }
+    .main-menu {
+        display: flex;
+        position:absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        align-items: center;
+        gap: 20px;
+    }
+    .search-box {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+/* ===== DROPDOWN MENU CRM ===== */
+
+.nav-dropdown {
+    position: relative;
+}
+.nav-dropdown-menu {
+    display: none;
+    position: absolute;
+
+    top: 100%;
+    left: 0;
+
+    min-width: 230px;
+    margin-top: 8px;
+    padding: 8px;
+
+    background-color: #FFE1EF;
+    border: none;
+    border-radius: 12px;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+
+    z-index: 1000;
+}
+.nav-dropdown-item {
+    display: block;
+    width: 100%;
+
+    padding: 12px 15px;
+
+    background-color: transparent;
+    color: black;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 15px;
+    text-align: left;
+
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.nav-dropdown-item:hover {
+    background-color: #FF89BF;
+    color: black;
+    font-weight: bold;
+}
+.nav-dropdown-menu.show {
+    display: block;
+}
+.nav-item[aria-expanded="true"] {
+    background-color: #40D6C3;
+    color: black;
+    font-weight: bold;
+}
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.nav-arrow {
+    font-size: 11px;
+    transition: transform 0.3s ease;
+}
+.nav-item[aria-expanded="true"] .nav-arrow {
+    transform: rotate(180deg);
+}
+.account-menu {
+    display: none;
+    position: absolute;
+
+    top: 100%;
+    right: 0;
+
+    width: 250px;
+    margin-top: 10px;
+    padding: 10px;
+
+    box-sizing: border-box;
+
+    background-color: #fdedf4;
+    border: 2px solid #FFD1E8;
+    border-radius: 15px;
+
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+
+    z-index: 1000;
+}
+.account-menu.show {
+    display: block;
+}
+.account-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px;
+}
+.profile-avatar {
+    width: 45px;
+    height: 45px;
+
+    background-color: #9be2fa;
+    color: black;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: bold;
+    font-size: 18px;
+
+    flex-shrink: 0;
+}
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    color: black;
+}
+.profile-info span {
+    font-size: 13px;
+    color: #666666;
+}
+.account-menu hr {
+    border: none;
+    border-top: 1px solid #FFD1E8;
+    margin: 6px 0;
+    top: 100%;
+    right:0;
+    width: 100%;
+    margin-top: 8px;
+    padding: 0;
+    background-color: #FFD1E8;
+    border-radius: 15px;
+    border: none;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+.account-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 12px 15px;
+
+    background-color: transparent;
+    color: black;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 15px;
+    text-align: left;
+
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.account-item:hover {
+    background-color: #FFBEDD;
+}
+.account-item i {
+    width: 20px;
+    text-align: center;
+}
+.logout {
+    color: #e03030;
+    font-weight: 600;
+}
+.logout:hover {
+    background-color: #FFD5D5;
+}
+.notification {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    background-color: transparent;
+    border: none;
+    border-radius: 50%;
+
+    font-size: 20px;
+    color: rgb(133, 174, 255);
+    cursor: pointer;
+}
+
+.notification:hover {
+    background-color: #fbd2e6;
+}
+.notification-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    width: 17px;
+    height: 17px;
+
+    background-color: #F92688;
+    color: white;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 11px;
+    font-weight: bold;
+}
+.company-name {
+    font-size: 14px;
+    color: black;
+    white-space: nowrap;
+}
+
+.account-dropdown {
+    position: relative;
+}
+
+.account-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 5px 10px;
+
+    background-color: transparent;
+    border: none;
+    border-radius: 25px;
+
+    color: black;
+    font-size: 15px;
+    cursor: pointer;
+
+    white-space: nowrap;
+}
+
+.account-btn:hover {
+    background-color: #FFD1E8;
+}
+
+.avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 35px;
+    height: 35px;
+
+    background-color: #fca4f0;
+    border-radius: 50%;
+
+    color: black;
+    font-size: 14px;
+    font-weight: bold;
+
+    flex-shrink: 0;
+}
+
+.user-name {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.account-arrow {
+    font-size: 10px;
+}
